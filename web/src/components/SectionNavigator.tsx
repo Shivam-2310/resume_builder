@@ -14,20 +14,20 @@ import { CSS } from "@dnd-kit/utilities";
 import { useResumeStore } from "../store";
 
 const LABELS: Record<string, { label: string; icon: string }> = {
-  contact: { label: "Contact Info", icon: "👤" },
-  summary: { label: "Professional Summary", icon: "📄" },
-  experience: { label: "Work Experience", icon: "💼" },
-  projects: { label: "Projects", icon: "🚀" },
-  education: { label: "Education", icon: "🎓" },
-  skills: { label: "Skills", icon: "⚡" },
-  certifications: { label: "Certifications", icon: "📜" },
+  contact:        { label: "Contact",        icon: "👤" },
+  summary:        { label: "Summary",        icon: "✦" },
+  experience:     { label: "Experience",     icon: "▪" },
+  projects:       { label: "Projects",       icon: "◈" },
+  education:      { label: "Education",      icon: "◎" },
+  skills:         { label: "Skills",         icon: "⬡" },
+  certifications: { label: "Certifications", icon: "◇" },
 };
 
 function SortableSection({ id, active }: { id: string; active: boolean }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
     useSortable({ id });
   const select = useResumeStore((s) => s.selectSection);
-  const info = LABELS[id] ?? { label: id, icon: "📌" };
+  const info = LABELS[id] ?? { label: id, icon: "•" };
 
   return (
     <div
@@ -77,7 +77,7 @@ export function SectionNavigator() {
         onClick={() => select("contact")}
       >
         <span className="section-icon">👤</span>
-        <span className="section-title">Contact Info</span>
+        <span className="section-title">Contact</span>
       </div>
 
       <DndContext

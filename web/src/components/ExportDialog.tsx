@@ -46,35 +46,43 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
   return (
     <div className="modal-backdrop">
       <div className="modal">
-        <h3>Export Checklist</h3>
-        <div className="checklist">
-          {placeholders > 0 && (
-            <div className="check-item warn">
-              ⚠️ {placeholders} unresolved [ADD METRIC] placeholder(s) in resume.
-            </div>
-          )}
-          {flagged > 0 && (
-            <div className="check-item warn">
-              ⚠️ {flagged} unverified claim(s) flagged by fact-checker.
-            </div>
-          )}
-          {placeholders === 0 && flagged === 0 && (
-            <div className="check-item ok">
-              ✅ All verifiable metrics and claims passed truthfulness checks.
-            </div>
-          )}
+        <div className="modal-header">
+          <h3>Export Resume</h3>
+          <button type="button" className="modal-close" onClick={onClose} aria-label="Close">
+            &times;
+          </button>
         </div>
 
-        {errorMsg && <div className="error-banner">{errorMsg}</div>}
+        <div className="modal-body">
+          <div className="checklist">
+            {placeholders > 0 && (
+              <div className="check-item warn">
+                ⚠ {placeholders} unresolved [ADD METRIC] placeholder(s)
+              </div>
+            )}
+            {flagged > 0 && (
+              <div className="check-item warn">
+                ⚠ {flagged} unverified claim(s) flagged for review
+              </div>
+            )}
+            {placeholders === 0 && flagged === 0 && (
+              <div className="check-item ok">
+                ✓ All metrics and claims verified — ready to export
+              </div>
+            )}
+          </div>
 
-        <div className="modal-actions">
+          {errorMsg && <div className="error-banner">{errorMsg}</div>}
+        </div>
+
+        <div className="modal-footer">
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn btn-ghost"
+            onClick={onClose}
             disabled={busy}
-            onClick={() => download("pdf")}
           >
-            {busy ? "Rendering..." : "Download PDF"}
+            Cancel
           </button>
           <button
             type="button"
@@ -82,15 +90,15 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
             disabled={busy}
             onClick={() => download("docx")}
           >
-            {busy ? "Rendering..." : "Download Word (.docx)"}
+            {busy ? "Rendering…" : "Word (.docx)"}
           </button>
           <button
             type="button"
-            className="btn btn-ghost"
-            onClick={onClose}
+            className="btn btn-primary"
             disabled={busy}
+            onClick={() => download("pdf")}
           >
-            Back to editor
+            {busy ? "Rendering…" : "Download PDF"}
           </button>
         </div>
       </div>

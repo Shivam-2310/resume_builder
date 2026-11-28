@@ -1,10 +1,27 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { SectionNavigator } from "./SectionNavigator";
 import { SectionForm } from "./SectionForm";
 import { LivePreview } from "./LivePreview";
 import { AtsChecklistCard } from "./AtsChecklistCard";
 import { useResumeStore } from "../store";
 import { ExportDialog } from "./ExportDialog";
+
+function useTheme() {
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    if (typeof window === "undefined") return "light";
+    const saved = localStorage.getItem("resume-studio-theme");
+    if (saved === "dark" || saved === "light") return saved;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("resume-studio-theme", theme);
+  }, [theme]);
+
+  const toggle = () => setTheme((t) => (t === "light" ? "dark" : "light"));
+  return { theme, toggle };
+}
 
 export function EditorLayout() {
   const isLoaded = useResumeStore((s) => s.isLoaded);
@@ -15,6 +32,7 @@ export function EditorLayout() {
   const status = useResumeStore((s) => s.autoSaveStatus);
   const resetResume = useResumeStore((s) => s.resetResume);
   const [exporting, setExporting] = useState(false);
+  const { theme, toggle: toggleTheme } = useTheme();
 
   if (!isLoaded) {
     return (
@@ -36,7 +54,7 @@ export function EditorLayout() {
       <header className="editor-toolbar">
         <div className="toolbar-left">
           <div className="brand-badge">
-            <span className="brand-icon">📄</span>
+            <span className="brand-icon">◆</span>
             <span className="app-brand">Resume Studio</span>
             <span className="brand-tag">PRO</span>
           </div>
@@ -70,7 +88,7 @@ export function EditorLayout() {
               {status === "saved"
                 ? "All changes saved"
                 : status === "saving"
-                ? "Saving changes..."
+                ? "Saving…"
                 : "Unsaved edits"}
             </span>
           </div>
@@ -79,10 +97,19 @@ export function EditorLayout() {
         <div className="toolbar-right">
           <button
             type="button"
+            className="btn-theme-toggle"
+            onClick={toggleTheme}
+            title={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+            aria-label="Toggle theme"
+          >
+            {theme === "light" ? "🌙" : "☀️"}
+          </button>
+          <button
+            type="button"
             className="btn btn-export"
             onClick={() => setExporting(true)}
           >
-            Export Resume ▾
+            Export ↗
           </button>
         </div>
       </header>
